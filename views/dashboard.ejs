@@ -1,0 +1,13 @@
+<%- include('layout', { body: `
+  <h2>Available Cricket Kits</h2>
+  <div class="kit-grid">
+    ${items.map(item => `
+      <div class="kit-card">
+        <h3>🏏 ${item.name}</h3>
+        <p>${item.description}</p>
+        <p><strong>Available:</strong> ${item.quantity}</p>
+        <a href="/book/${item.id}" class="btn">Book Now</a>
+      </div>
+    `).join('')}
+  </div>
+` }) %>

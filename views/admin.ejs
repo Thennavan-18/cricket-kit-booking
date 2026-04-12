@@ -1,0 +1,41 @@
+<%- include('layout', { body: `
+  <h2>Admin Panel</h2>
+
+  <h3>Add New Kit Item</h3>
+  <form method="POST" action="/admin/add-item" class="form-box">
+    <label>Item Name</label>
+    <input type="text" name="name" required />
+    <label>Description</label>
+    <input type="text" name="description" />
+    <label>Quantity</label>
+    <input type="number" name="quantity" min="1" required />
+    <button type="submit">Add Item</button>
+  </form>
+
+  <h3>Kit Inventory</h3>
+  <table>
+    <tr><th>Name</th><th>Description</th><th>Qty</th><th>Action</th></tr>
+    ${items.map(item => `
+      <tr>
+        <td>${item.name}</td>
+        <td>${item.description}</td>
+        <td>${item.quantity}</td>
+        <td><a href="/admin/delete/${item.id}" class="btn danger">Delete</a></td>
+      </tr>
+    `).join('')}
+  </table>
+
+  <h3>All Bookings</h3>
+  <table>
+    <tr><th>User</th><th>Kit</th><th>Date</th><th>Status</th><th>Action</th></tr>
+    ${bookings.map(b => `
+      <tr>
+        <td>${b.username}</td>
+        <td>${b.kit_name}</td>
+        <td>${b.booking_date}</td>
+        <td>${b.returned ? '✅ Returned' : '⏳ Active'}</td>
+        <td>${!b.returned ? '<a href="/admin/return/' + b.id + '" class="btn">Mark Returned</a>' : ''}</td>
+      </tr>
+    `).join('')}
+  </table>
+` }) %>
