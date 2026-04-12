@@ -11,10 +11,18 @@ router.get('/register', (req, res) => {
 
 // Handle registration
 router.post('/register', [
-  body('username').trim().notEmpty().isLength({ min: 3, max: 30 })
+  body('username')
+    .trim()
+    .notEmpty()
+    .isLength({ min: 3, max: 30 })
     .withMessage('Username must be 3-30 characters.'),
-  body('password').isLength({ min: 6 })
-    .withMessage('Password must be at least 6 characters.')
+  body('password')
+    .isLength({ min: 8 })
+    .withMessage('Password must be at least 8 characters.')
+    .matches(/[A-Z]/)
+    .withMessage('Password must contain at least one uppercase letter.')
+    .matches(/[0-9]/)
+    .withMessage('Password must contain at least one number.')
 ], async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
