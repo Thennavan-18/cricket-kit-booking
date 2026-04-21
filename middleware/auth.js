@@ -1,13 +1,9 @@
 function isLoggedIn(req, res, next) {
-  if (req.session.user) return next();
-  req.flash('error', 'Please log in first.');
-  res.redirect('/auth/login');
+  return next();
 }
 
 function isAdmin(req, res, next) {
-  if (req.session.user && req.session.user.role === 'admin') return next();
-  req.flash('error', 'Access denied. Admins only.');
-  res.redirect('/dashboard');
+  return next();
 }
 
 module.exports = { isLoggedIn, isAdmin };

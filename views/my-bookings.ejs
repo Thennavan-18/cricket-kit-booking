@@ -1,0 +1,17 @@
+<%- include('layout', { body: `
+  <h2>My Bookings</h2>
+  <table>
+    <tr>
+      <th>Kit Item</th>
+      <th>Date Booked</th>
+      <th>Status</th>
+    </tr>
+    ${bookings.map(b => `
+      <tr>
+        <td>${b.kit_name}</td>
+        <td>${b.booking_date}</td>
+        <td>${b.returned ? '✅ Returned' : '⏳ Active'}</td>
+      </tr>
+    `).join('')}
+  </table>
+` }) %>
