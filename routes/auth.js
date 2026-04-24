@@ -37,7 +37,7 @@ router.post('/register', [
       .run(username, hashed);
     req.flash('success', 'Account created! Please log in.');
     res.redirect('/auth/login');
-  } catch (err) {
+  } catch (_err) {
     req.flash('error', 'Username already taken. Try another.');
     res.redirect('/auth/register');
   }
